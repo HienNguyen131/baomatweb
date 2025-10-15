@@ -12,6 +12,8 @@ import vn.clickwork.model.Response;
 import vn.clickwork.model.request.LoginRequest;
 import vn.clickwork.model.request.RegisterRequest;
 import vn.clickwork.service.AccountService;
+import vn.clickwork.model.request.ActivateAccountRequest;
+
 
 @RestController
 @RequestMapping("/api/auth")
@@ -30,9 +32,10 @@ public class AuthAPI {
 	public ResponseEntity<?> register(@RequestBody RegisterRequest registerModel) {
 		return new ResponseEntity<Response>(accServ.register(registerModel), HttpStatus.OK);
 	}
-	
+
 	@PostMapping("/active-account")
-	public ResponseEntity<?> activeAccount(@RequestBody String username) {
-		return accServ.activeAccount(username);
+	public ResponseEntity<?> activeAccount(@RequestBody ActivateAccountRequest request) {
+		return accServ.activeAccount(request.getUsername());
 	}
+
 }
