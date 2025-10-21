@@ -130,16 +130,6 @@ public class AccountServiceImpl implements AccountService {
 
 			if (passwordUtil.verifyPassword(loginModel.getPassword(), acc.getPassword())) {
 
-				if (acc.getStatus() == EAccountStatus.INACTIVE) {
-
-					HashMap<String, Object> data = new HashMap<>();
-					data.put("accStatus", acc.getStatus());
-
-					return new Response(false,
-							"Tài khoản chưa được kích hoạt, vui lòng kiểm tra email để kích hoạt tài khoản",
-							data);
-				}
-
 				if (acc.getStatus() == EAccountStatus.SUSPENDED) {
 					String suspendedUntilMessage = "";
 					HashMap<String, Object> data = new HashMap<>();
